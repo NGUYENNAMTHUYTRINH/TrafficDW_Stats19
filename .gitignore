@@ -1,0 +1,90 @@
+## Visual Studio files
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+## Build results
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+## SSDT (SQL Server Data Tools) build directories
+*.jfm
+*_i.c
+*_p.c
+*.ncb
+*.tlb
+*.tlh
+*.bak
+*.cache
+*.ilk
+*.log
+
+## Local test databases
+*.mdf
+*.ldf
+*.ndf
+
+## SSIS-specific files
+*.dtsx.designer.cs
+*.dtproj.user
+*.dtproj.vspscc
+**/bin/
+**/obj/
+Package.dtsx.designer.cs
+*.ispac
+
+## SSAS-specific files
+*.deploymentoptions
+*.deploymenttargets
+*.asdatabase
+*.cube
+*.dimensions
+*.partitions
+*.asdatabase.deployment
+
+## Microsoft Office temporary files
+~$*
+*.tmp
+# Excel temporary
+~$*.xls*
+# Word temporary
+~$*.doc*
+# PowerPoint temporary
+~$*.ppt*
+
+## Backup files
+*~
+*Backup*
+*.bak
+*.backup
+
+## Various settings
+*.GhostDoc.xml
+*.VC.db
+*.VC.VC.opendb
+
+## Visual Studio for Mac
+.vscode/
+.idea/
+*.sdf
+*.opensdf
+
+## Connection strings and sensitive information
+# configuration files that may contain passwords
+**/ConnectionStrings.config
+**/app.*.config
+**/web.*.config
+
+## Data files
+# Uncomment if you don't want to include sample data
+# data/
+
+## Temporary files
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,1315 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/25/2025 10:35:03 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="QUANG"
+  DTS:CreatorName="QUANG\vuxua"
+  DTS:DTSID="{48E0BFE6-754E-4E49-B45C-8F7A0FAEE86E}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="1066"
+  DTS:ObjectName="LoadDataToDW"
+  DTS:PackageType="5"
+  DTS:VersionBuild="417"
+  DTS:VersionGUID="{78E085CA-60AE-4F31-8A5F-B5510A59CB4F}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[103.178.233.4,1433.uk_accident_dwh.etluser]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{0F2C59B4-C74C-4BCD-9760-30AE2E8B3218}"
+      DTS:ObjectName="103.178.233.4,1433.uk_accident_dwh.etluser">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=QUANG;Initial Catalog=uk_accident_dwh;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Package-{0F2C59B4-C74C-4BCD-9760-30AE2E8B3218}103.178.233.4,1433.uk_accident_dwh.etluser;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[uk_onscode]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{F7F7E11A-CD27-46EE-ADB5-D8D5330DBB28}"
+      DTS:ObjectName="uk_onscode">
+      <DTS:PropertyExpression
+        DTS:Name="ExcelFilePath">@[$Package::InputFilePath] + "\\"+ "uk_onscode.xlsx"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.16.0;Data Source=D:\University\HK6\Data_warehouse\final-project\uk_accident_dw\data\uk_onscode.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:PackageParameters>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{0201A080-86C4-4964-B1CC-78BF50F58766}"
+      DTS:ObjectName="FileExtension">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">*.csv</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="3"
+      DTS:DTSID="{7ADE3642-C3BD-4615-9B75-97B7BE1DBA11}"
+      DTS:ObjectName="FilePath">
+      <DTS:Property
+        DTS:DataType="3"
+        DTS:Name="ParameterValue">0</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{602A0884-A1C7-42EA-8B34-B95A4FA104FC}"
+      DTS:ObjectName="InputFilePath">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">D:\University\HK6\Data_warehouse\final-project\uk_accident_dw\data</DTS:Property>
+    </DTS:PackageParameter>
+  </DTS:PackageParameters>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{66562835-DC2E-4C3D-B1AB-669C78BDB302}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="CollisionFolder">
+      <DTS:VariableValue
+        DTS:DataType="8">@[$Package::InputFilePath] + "\\collisions\\"</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Delete Dim data"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{57789DCE-0505-4517-85A1-09A1E25F2CB3}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Delete Dim data"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{0F2C59B4-C74C-4BCD-9760-30AE2E8B3218}"
+          SQLTask:SqlStatementSource="delete from Fact_Accident;&#xA;delete from Fact_Casualty;&#xA;delete from Dim_Location;&#xA;delete from Dim_Coordinate;&#xA;delete from Dim_ONS_District;&#xA;delete from Dim_Date;&#xA;delete from Dim_Time;&#xA;delete from Dim_RoadConditions;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load to Dim"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{A0EE6A34-0F67-405D-9048-7770F49406B2}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load to Dim">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Load to Dim\Load to Dim Date"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{EAE1C996-CC66-4C51-9544-D4EB65B6BD22}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Load to Dim Date"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{0F2C59B4-C74C-4BCD-9760-30AE2E8B3218}"
+              SQLTask:SqlStatementSource="INSERT INTO Dim_Date (&#xA;    DateID, [Date], [Day], DayOfWeek, DayName, WeekOfYear,&#xA;    [Month], MonthName, [Quarter], [Year], IsWeekend&#xA;)&#xA;SELECT DISTINCT &#xA;    CAST(FORMAT([date], 'yyyyMMdd') AS INT) AS DateID,&#xA;    [date],&#xA;    DAY([date]) AS [Day],&#xA;    DATEPART(WEEKDAY, [date]) AS DayOfWeek,&#xA;    DATENAME(WEEKDAY, [date]) AS DayName,&#xA;    DATEPART(WEEK, [date]) AS WeekOfYear,&#xA;    MONTH([date]) AS [Month],&#xA;    DATENAME(MONTH, [date]) AS MonthName,&#xA;    CASE &#xA;        WHEN MONTH([date]) IN (1,2,3) THEN 1&#xA;        WHEN MONTH([date]) IN (4,5,6) THEN 2&#xA;        WHEN MONTH([date]) IN (7,8,9) THEN 3&#xA;        ELSE 4&#xA;    END AS Quarter,&#xA;    YEAR([date]) AS [Year],&#xA;    CASE &#xA;        WHEN DATEPART(WEEKDAY, [date]) IN (1,7) THEN 1  -- Sunday (1) or Saturday (7)&#xA;        ELSE 0&#xA;    END AS IsWeekend&#xA;FROM Staging_Collision sc&#xA;WHERE [date] IS NOT NULL&#xA;  AND NOT EXISTS (&#xA;      SELECT 1 &#xA;      FROM Dim_Date d&#xA;      WHERE d.[Date] = sc.[date]&#xA;  );" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Load to Dim\Load to Dim Road Condition"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{6f00b364-a28d-4125-b5c2-177fba9446b3}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Load to Dim Road Condition"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="2">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{0F2C59B4-C74C-4BCD-9760-30AE2E8B3218}"
+              SQLTask:SqlStatementSource="INSERT INTO Dim_RoadSurfaceCondition (RoadSurfaceConditionID, RoadSurfaceConditionDescription)&#xA;SELECT DISTINCT &#xA;    road_surface_conditions,&#xA;    'Unknown'&#xA;FROM Staging_Collision&#xA;WHERE road_surface_conditions IS NOT NULL&#xA;    AND road_surface_conditions NOT IN (SELECT RoadSurfaceConditionID FROM Dim_RoadSurfaceCondition);&#xA;&#xA;INSERT INTO Dim_JunctionDetail (JunctionDetailID, JunctionDetailDescription)&#xA;SELECT DISTINCT &#xA;    junction_detail,&#xA;    'Unknown'&#xA;FROM Staging_Collision&#xA;WHERE junction_detail IS NOT NULL&#xA;    AND junction_detail NOT IN (SELECT JunctionDetailID FROM Dim_JunctionDetail);&#xA;&#xA;&#xA;INSERT INTO Dim_RoadConditions (RoadTypeID, RoadSurfaceConditionID, JunctionDetailID)&#xA;SELECT DISTINCT &#xA;    sc.road_type,&#xA;    sc.road_surface_conditions,&#xA;    sc.junction_detail&#xA;FROM Staging_Collision sc&#xA;WHERE sc.road_type IS NOT NULL&#xA;    AND sc.road_surface_conditions IS NOT NULL&#xA;    AND sc.junction_detail IS NOT NULL&#xA;    AND NOT EXISTS (&#xA;        SELECT 1 FROM Dim_RoadConditions drc&#xA;        WHERE drc.RoadTypeID = sc.road_type&#xA;            AND drc.RoadSurfaceConditionID = sc.road_surface_conditions&#xA;            AND drc.JunctionDetailID = sc.junction_detail&#xA;    );" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Load to Dim\Load to Dim Time"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{23f6564f-fa5e-49bb-b63a-ac2134bf7114}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Load to Dim Time"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="3">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{0F2C59B4-C74C-4BCD-9760-30AE2E8B3218}"
+              SQLTask:SqlStatementSource="INSERT INTO Dim_Time (TimeID, [Time], [Hour], [Minute], TimePeriod)&#xA;SELECT DISTINCT &#xA;    DATEPART(HOUR, [time]) * 100 + DATEPART(MINUTE, [time]) AS TimeID,&#xA;    [time],&#xA;    DATEPART(HOUR, [time]) AS [Hour],&#xA;    DATEPART(MINUTE, [time]) AS [Minute],&#xA;    CASE &#xA;        WHEN DATEPART(HOUR, [time]) BETWEEN 6 AND 11 THEN 'Morning'&#xA;        WHEN DATEPART(HOUR, [time]) BETWEEN 12 AND 17 THEN 'Afternoon'&#xA;        WHEN DATEPART(HOUR, [time]) BETWEEN 18 AND 21 THEN 'Evening'&#xA;        ELSE 'Night'&#xA;    END AS TimePeriod&#xA;FROM Staging_Collision sc&#xA;WHERE [time] IS NOT NULL&#xA;  AND NOT EXISTS (&#xA;      SELECT 1 FROM Dim_Time dt WHERE dt.[Time] = sc.[time]&#xA;  );" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Load to Dim\Load to Dim_Location"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{A1458435-07D7-44EF-9CA0-6A56D1D57804}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Load to Dim_Location"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{0F2C59B4-C74C-4BCD-9760-30AE2E8B3218}"
+              SQLTask:SqlStatementSource="INSERT INTO Dim_ONS_District (ONS_DistrictID, DistrictName)&#xA;SELECT DISTINCT &#xA;    local_authority_ons_district,&#xA;    'Unknown'&#xA;FROM Staging_Collision&#xA;WHERE local_authority_ons_district IS NOT NULL&#xA;    AND local_authority_ons_district NOT IN (SELECT ONS_DistrictID FROM Dim_ONS_District);&#xA;&#xA;INSERT INTO Dim_Location (ONS_DistrictID, CoordinateKey)&#xA;SELECT DISTINCT &#xA;    sc.local_authority_ons_district,&#xA;    dc.CoordinateKey&#xA;FROM Staging_Collision sc&#xA;    INNER JOIN Dim_Coordinate dc ON (&#xA;        dc.Longitude = sc.longitude&#xA;        AND dc.Latitude = sc.latitude&#xA;    )&#xA;WHERE sc.local_authority_ons_district IS NOT NULL&#xA;    AND sc.longitude IS NOT NULL&#xA;    AND sc.latitude IS NOT NULL&#xA;    AND NOT EXISTS (&#xA;        SELECT 1 FROM Dim_Location dl&#xA;        WHERE dl.ONS_DistrictID = sc.local_authority_ons_district&#xA;            AND dl.CoordinateKey = dc.CoordinateKey&#xA;    );" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Load to Dim\Sequence Container"
+          DTS:CreationName="STOCK:SEQUENCE"
+          DTS:Description="Sequence Container"
+          DTS:DTSID="{FC61A9F1-BEC8-4821-9695-52DF1A0840AE}"
+          DTS:ExecutableType="STOCK:SEQUENCE"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Sequence Container">
+          <DTS:Variables />
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons"
+              DTS:CreationName="Microsoft.Pipeline"
+              DTS:Description="Data Flow Task"
+              DTS:DTSID="{CF8C88AB-6182-4015-8A4E-0019FBAB4F52}"
+              DTS:ExecutableType="Microsoft.Pipeline"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Load To Dim  Ons"
+              DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <pipeline
+                  version="1">
+                  <components>
+                    <component
+                      refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Data Conversion"
+                      componentClassID="Microsoft.DataConvert"
+                      contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                      description="Data Conversion"
+                      name="Data Conversion"
+                      usesDispositions="true">
+                      <inputs>
+                        <input
+                          refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Data Conversion.Inputs[Data Conversion Input]"
+                          name="Data Conversion Input">
+                          <inputColumns>
+                            <inputColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Data Conversion.Inputs[Data Conversion Input].Columns[ons]"
+                              cachedDataType="wstr"
+                              cachedLength="255"
+                              cachedName="ons"
+                              cachedSortKeyPosition="1"
+                              lineageId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Sort.Outputs[Sort Output].Columns[ons]" />
+                            <inputColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Data Conversion.Inputs[Data Conversion Input].Columns[authority]"
+                              cachedDataType="wstr"
+                              cachedLength="255"
+                              cachedName="authority"
+                              cachedSortKeyPosition="2"
+                              lineageId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Sort.Outputs[Sort Output].Columns[authority]" />
+                          </inputColumns>
+                          <externalMetadataColumns />
+                        </input>
+                      </inputs>
+                      <outputs>
+                        <output
+                          refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Data Conversion.Outputs[Data Conversion Output]"
+                          exclusionGroup="1"
+                          name="Data Conversion Output"
+                          synchronousInputId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Data Conversion.Inputs[Data Conversion Input]">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Data Conversion.Outputs[Data Conversion Output].Columns[cp_ons]"
+                              codePage="1252"
+                              dataType="str"
+                              errorOrTruncationOperation="Conversion"
+                              errorRowDisposition="FailComponent"
+                              length="255"
+                              lineageId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Data Conversion.Outputs[Data Conversion Output].Columns[cp_ons]"
+                              name="cp_ons"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  containsID="true"
+                                  dataType="System.Int32"
+                                  description="Specifies the input column used as the source of data for the conversion."
+                                  name="SourceInputColumnLineageID">#{Package\Load to Dim\Sequence Container\Load To Dim  Ons\Sort.Outputs[Sort Output].Columns[ons]}</property>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                                  name="FastParse">false</property>
+                              </properties>
+                            </outputColumn>
+                            <outputColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Data Conversion.Outputs[Data Conversion Output].Columns[cp_authority]"
+                              codePage="1252"
+                              dataType="str"
+                              errorOrTruncationOperation="Conversion"
+                              errorRowDisposition="FailComponent"
+                              length="255"
+                              lineageId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Data Conversion.Outputs[Data Conversion Output].Columns[cp_authority]"
+                              name="cp_authority"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  containsID="true"
+                                  dataType="System.Int32"
+                                  description="Specifies the input column used as the source of data for the conversion."
+                                  name="SourceInputColumnLineageID">#{Package\Load to Dim\Sequence Container\Load To Dim  Ons\Sort.Outputs[Sort Output].Columns[authority]}</property>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                                  name="FastParse">false</property>
+                              </properties>
+                            </outputColumn>
+                          </outputColumns>
+                          <externalMetadataColumns />
+                        </output>
+                        <output
+                          refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Data Conversion.Outputs[Data Conversion Error Output]"
+                          exclusionGroup="1"
+                          isErrorOut="true"
+                          name="Data Conversion Error Output"
+                          synchronousInputId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Data Conversion.Inputs[Data Conversion Input]">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                              dataType="i4"
+                              lineageId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                              name="ErrorCode"
+                              specialFlags="1" />
+                            <outputColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                              dataType="i4"
+                              lineageId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                              name="ErrorColumn"
+                              specialFlags="2" />
+                          </outputColumns>
+                          <externalMetadataColumns />
+                        </output>
+                      </outputs>
+                    </component>
+                    <component
+                      refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\DIM ONS"
+                      componentClassID="Microsoft.OLEDBDestination"
+                      contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                      description="OLE DB Destination"
+                      name="DIM ONS"
+                      usesDispositions="true"
+                      version="4">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                          name="CommandTimeout">0</property>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the name of the database object used to open a rowset."
+                          name="OpenRowset">[dbo].[Dim_ONS_District]</property>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the variable that contains the name of the database object used to open a rowset."
+                          name="OpenRowsetVariable"></property>
+                        <property
+                          dataType="System.String"
+                          description="The SQL command to be executed."
+                          name="SqlCommand"
+                          UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column code page to use when code page information is unavailable from the data source."
+                          name="DefaultCodePage">1258</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Forces the use of the DefaultCodePage property value when describing character data."
+                          name="AlwaysUseDefaultCodePage">false</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the mode used to access the database."
+                          name="AccessMode"
+                          typeConverter="AccessMode">3</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                          name="FastLoadKeepIdentity">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                          name="FastLoadKeepNulls">true</property>
+                        <property
+                          dataType="System.String"
+                          description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                          name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                          name="FastLoadMaxInsertCommitSize">2147483647</property>
+                      </properties>
+                      <connections>
+                        <connection
+                          refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\DIM ONS.Connections[OleDbConnection]"
+                          connectionManagerID="Package.ConnectionManagers[103.178.233.4,1433.uk_accident_dwh.etluser]"
+                          connectionManagerRefId="Package.ConnectionManagers[103.178.233.4,1433.uk_accident_dwh.etluser]"
+                          description="The OLE DB runtime connection used to access the database."
+                          name="OleDbConnection" />
+                      </connections>
+                      <inputs>
+                        <input
+                          refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\DIM ONS.Inputs[OLE DB Destination Input]"
+                          errorOrTruncationOperation="Insert"
+                          errorRowDisposition="FailComponent"
+                          hasSideEffects="true"
+                          name="OLE DB Destination Input">
+                          <inputColumns>
+                            <inputColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\DIM ONS.Inputs[OLE DB Destination Input].Columns[cp_ons]"
+                              cachedCodepage="1252"
+                              cachedDataType="str"
+                              cachedLength="255"
+                              cachedName="cp_ons"
+                              externalMetadataColumnId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\DIM ONS.Inputs[OLE DB Destination Input].ExternalColumns[ONS_DistrictID]"
+                              lineageId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Data Conversion.Outputs[Data Conversion Output].Columns[cp_ons]" />
+                            <inputColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\DIM ONS.Inputs[OLE DB Destination Input].Columns[cp_authority]"
+                              cachedCodepage="1252"
+                              cachedDataType="str"
+                              cachedLength="255"
+                              cachedName="cp_authority"
+                              externalMetadataColumnId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\DIM ONS.Inputs[OLE DB Destination Input].ExternalColumns[DistrictName]"
+                              lineageId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Data Conversion.Outputs[Data Conversion Output].Columns[cp_authority]" />
+                          </inputColumns>
+                          <externalMetadataColumns
+                            isUsed="True">
+                            <externalMetadataColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\DIM ONS.Inputs[OLE DB Destination Input].ExternalColumns[ONS_DistrictID]"
+                              codePage="1252"
+                              dataType="str"
+                              length="20"
+                              name="ONS_DistrictID" />
+                            <externalMetadataColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\DIM ONS.Inputs[OLE DB Destination Input].ExternalColumns[DistrictName]"
+                              codePage="1252"
+                              dataType="str"
+                              length="255"
+                              name="DistrictName" />
+                          </externalMetadataColumns>
+                        </input>
+                      </inputs>
+                      <outputs>
+                        <output
+                          refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\DIM ONS.Outputs[OLE DB Destination Error Output]"
+                          exclusionGroup="1"
+                          isErrorOut="true"
+                          name="OLE DB Destination Error Output"
+                          synchronousInputId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\DIM ONS.Inputs[OLE DB Destination Input]">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\DIM ONS.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                              dataType="i4"
+                              lineageId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\DIM ONS.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                              name="ErrorCode"
+                              specialFlags="1" />
+                            <outputColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\DIM ONS.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                              dataType="i4"
+                              lineageId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\DIM ONS.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                              name="ErrorColumn"
+                              specialFlags="2" />
+                          </outputColumns>
+                          <externalMetadataColumns />
+                        </output>
+                      </outputs>
+                    </component>
+                    <component
+                      refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Sort"
+                      componentClassID="Microsoft.Sort"
+                      contactInfo="Sort;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+                      description="Sorts input data in ascending or descending order when it cannot be sorted at its source. For example, sort sales data by 'customer id' before it is written to a flat file and delivered to another department. Note: We do not recommend this transformation for large data flows."
+                      name="Sort"
+                      version="1">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the Sort transformation removes rows with duplicate sort values."
+                          name="EliminateDuplicates">false</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the maximum number of threads to use for sorting."
+                          expressionType="Notify"
+                          name="MaximumThreads">-1</property>
+                      </properties>
+                      <inputs>
+                        <input
+                          refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Sort.Inputs[Sort Input]"
+                          name="Sort Input">
+                          <inputColumns>
+                            <inputColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Sort.Inputs[Sort Input].Columns[ecode]"
+                              cachedDataType="wstr"
+                              cachedLength="255"
+                              cachedName="ecode"
+                              lineageId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Output].Columns[ecode]">
+                              <properties>
+                                <property
+                                  dataType="System.Int32"
+                                  description="Specifies the comparison options for character data."
+                                  name="NewComparisonFlags">0</property>
+                                <property
+                                  dataType="System.Int32"
+                                  description="Specifies the sort order of the column."
+                                  name="NewSortKeyPosition">0</property>
+                              </properties>
+                            </inputColumn>
+                            <inputColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Sort.Inputs[Sort Input].Columns[authority]"
+                              cachedDataType="wstr"
+                              cachedLength="255"
+                              cachedName="authority"
+                              lineageId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Output].Columns[authority]">
+                              <properties>
+                                <property
+                                  dataType="System.Int32"
+                                  description="Specifies the comparison options for character data."
+                                  name="NewComparisonFlags">0</property>
+                                <property
+                                  dataType="System.Int32"
+                                  description="Specifies the sort order of the column."
+                                  name="NewSortKeyPosition">2</property>
+                              </properties>
+                            </inputColumn>
+                            <inputColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Sort.Inputs[Sort Input].Columns[class]"
+                              cachedDataType="wstr"
+                              cachedLength="255"
+                              cachedName="class"
+                              lineageId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Output].Columns[class]">
+                              <properties>
+                                <property
+                                  dataType="System.Int32"
+                                  description="Specifies the comparison options for character data."
+                                  name="NewComparisonFlags">0</property>
+                                <property
+                                  dataType="System.Int32"
+                                  description="Specifies the sort order of the column."
+                                  name="NewSortKeyPosition">0</property>
+                              </properties>
+                            </inputColumn>
+                            <inputColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Sort.Inputs[Sort Input].Columns[ons]"
+                              cachedDataType="wstr"
+                              cachedLength="255"
+                              cachedName="ons"
+                              lineageId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Output].Columns[ons]">
+                              <properties>
+                                <property
+                                  dataType="System.Int32"
+                                  description="Specifies the comparison options for character data."
+                                  name="NewComparisonFlags">0</property>
+                                <property
+                                  dataType="System.Int32"
+                                  description="Specifies the sort order of the column."
+                                  name="NewSortKeyPosition">1</property>
+                              </properties>
+                            </inputColumn>
+                          </inputColumns>
+                          <externalMetadataColumns />
+                        </input>
+                      </inputs>
+                      <outputs>
+                        <output
+                          refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Sort.Outputs[Sort Output]"
+                          isSorted="true"
+                          name="Sort Output">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Sort.Outputs[Sort Output].Columns[ecode]"
+                              dataType="wstr"
+                              length="255"
+                              lineageId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Sort.Outputs[Sort Output].Columns[ecode]"
+                              name="ecode">
+                              <properties>
+                                <property
+                                  containsID="true"
+                                  dataType="System.Int32"
+                                  description="Specifies the lineage identifier of the input column that is associated with this output column."
+                                  name="SortColumnId">#{Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Output].Columns[ecode]}</property>
+                              </properties>
+                            </outputColumn>
+                            <outputColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Sort.Outputs[Sort Output].Columns[authority]"
+                              dataType="wstr"
+                              length="255"
+                              lineageId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Sort.Outputs[Sort Output].Columns[authority]"
+                              name="authority"
+                              sortKeyPosition="2">
+                              <properties>
+                                <property
+                                  containsID="true"
+                                  dataType="System.Int32"
+                                  description="Specifies the lineage identifier of the input column that is associated with this output column."
+                                  name="SortColumnId">#{Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Output].Columns[authority]}</property>
+                              </properties>
+                            </outputColumn>
+                            <outputColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Sort.Outputs[Sort Output].Columns[class]"
+                              dataType="wstr"
+                              length="255"
+                              lineageId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Sort.Outputs[Sort Output].Columns[class]"
+                              name="class">
+                              <properties>
+                                <property
+                                  containsID="true"
+                                  dataType="System.Int32"
+                                  description="Specifies the lineage identifier of the input column that is associated with this output column."
+                                  name="SortColumnId">#{Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Output].Columns[class]}</property>
+                              </properties>
+                            </outputColumn>
+                            <outputColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Sort.Outputs[Sort Output].Columns[ons]"
+                              dataType="wstr"
+                              length="255"
+                              lineageId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Sort.Outputs[Sort Output].Columns[ons]"
+                              name="ons"
+                              sortKeyPosition="1">
+                              <properties>
+                                <property
+                                  containsID="true"
+                                  dataType="System.Int32"
+                                  description="Specifies the lineage identifier of the input column that is associated with this output column."
+                                  name="SortColumnId">#{Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Output].Columns[ons]}</property>
+                              </properties>
+                            </outputColumn>
+                          </outputColumns>
+                          <externalMetadataColumns />
+                        </output>
+                      </outputs>
+                    </component>
+                    <component
+                      refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE"
+                      componentClassID="Microsoft.ExcelSource"
+                      contactInfo="Excel Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+                      description="Excel Source"
+                      name="UK_ONSCODE"
+                      usesDispositions="true"
+                      version="1">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                          name="CommandTimeout">0</property>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the name of the database object used to open a rowset."
+                          name="OpenRowset">Sheet1$</property>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the variable that contains the name of the database object used to open a rowset."
+                          name="OpenRowsetVariable"></property>
+                        <property
+                          dataType="System.String"
+                          description="The SQL command to be executed."
+                          name="SqlCommand"
+                          UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                        <property
+                          dataType="System.String"
+                          description="The variable that contains the SQL command to be executed."
+                          name="SqlCommandVariable"></property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the mode used to access the database."
+                          name="AccessMode"
+                          typeConverter="AccessMode">0</property>
+                        <property
+                          dataType="System.String"
+                          description="The mapping from parameters in the SQL command to variables."
+                          name="ParameterMapping"></property>
+                      </properties>
+                      <connections>
+                        <connection
+                          refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Connections[OleDbConnection]"
+                          connectionManagerID="Package.ConnectionManagers[uk_onscode]"
+                          connectionManagerRefId="Package.ConnectionManagers[uk_onscode]"
+                          description="The OLE DB runtime connection used to access the database."
+                          name="OleDbConnection" />
+                      </connections>
+                      <outputs>
+                        <output
+                          refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Output]"
+                          name="Excel Source Output">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Output].Columns[ecode]"
+                              dataType="wstr"
+                              errorOrTruncationOperation="Conversion"
+                              errorRowDisposition="FailComponent"
+                              externalMetadataColumnId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Output].ExternalColumns[ecode]"
+                              length="255"
+                              lineageId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Output].Columns[ecode]"
+                              name="ecode"
+                              truncationRowDisposition="FailComponent" />
+                            <outputColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Output].Columns[authority]"
+                              dataType="wstr"
+                              errorOrTruncationOperation="Conversion"
+                              errorRowDisposition="FailComponent"
+                              externalMetadataColumnId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Output].ExternalColumns[authority]"
+                              length="255"
+                              lineageId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Output].Columns[authority]"
+                              name="authority"
+                              truncationRowDisposition="FailComponent" />
+                            <outputColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Output].Columns[class]"
+                              dataType="wstr"
+                              errorOrTruncationOperation="Conversion"
+                              errorRowDisposition="FailComponent"
+                              externalMetadataColumnId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Output].ExternalColumns[class]"
+                              length="255"
+                              lineageId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Output].Columns[class]"
+                              name="class"
+                              truncationRowDisposition="FailComponent" />
+                            <outputColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Output].Columns[ons]"
+                              dataType="wstr"
+                              errorOrTruncationOperation="Conversion"
+                              errorRowDisposition="FailComponent"
+                              externalMetadataColumnId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Output].ExternalColumns[ons]"
+                              length="255"
+                              lineageId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Output].Columns[ons]"
+                              name="ons"
+                              truncationRowDisposition="FailComponent" />
+                          </outputColumns>
+                          <externalMetadataColumns
+                            isUsed="True">
+                            <externalMetadataColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Output].ExternalColumns[ecode]"
+                              dataType="wstr"
+                              length="255"
+                              name="ecode" />
+                            <externalMetadataColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Output].ExternalColumns[authority]"
+                              dataType="wstr"
+                              length="255"
+                              name="authority" />
+                            <externalMetadataColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Output].ExternalColumns[class]"
+                              dataType="wstr"
+                              length="255"
+                              name="class" />
+                            <externalMetadataColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Output].ExternalColumns[ons]"
+                              dataType="wstr"
+                              length="255"
+                              name="ons" />
+                          </externalMetadataColumns>
+                        </output>
+                        <output
+                          refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Error Output]"
+                          isErrorOut="true"
+                          name="Excel Source Error Output">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Error Output].Columns[ecode]"
+                              dataType="wstr"
+                              length="255"
+                              lineageId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Error Output].Columns[ecode]"
+                              name="ecode" />
+                            <outputColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Error Output].Columns[authority]"
+                              dataType="wstr"
+                              length="255"
+                              lineageId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Error Output].Columns[authority]"
+                              name="authority" />
+                            <outputColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Error Output].Columns[class]"
+                              dataType="wstr"
+                              length="255"
+                              lineageId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Error Output].Columns[class]"
+                              name="class" />
+                            <outputColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Error Output].Columns[ons]"
+                              dataType="wstr"
+                              length="255"
+                              lineageId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Error Output].Columns[ons]"
+                              name="ons" />
+                            <outputColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                              dataType="i4"
+                              lineageId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                              name="ErrorCode"
+                              specialFlags="1" />
+                            <outputColumn
+                              refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                              dataType="i4"
+                              lineageId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                              name="ErrorColumn"
+                              specialFlags="2" />
+                          </outputColumns>
+                          <externalMetadataColumns />
+                        </output>
+                      </outputs>
+                    </component>
+                  </components>
+                  <paths>
+                    <path
+                      refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons.Paths[Data Conversion Output]"
+                      endId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\DIM ONS.Inputs[OLE DB Destination Input]"
+                      name="Data Conversion Output"
+                      startId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Data Conversion.Outputs[Data Conversion Output]" />
+                    <path
+                      refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons.Paths[Excel Source Output]"
+                      endId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Sort.Inputs[Sort Input]"
+                      name="Excel Source Output"
+                      startId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE.Outputs[Excel Source Output]" />
+                    <path
+                      refId="Package\Load to Dim\Sequence Container\Load To Dim  Ons.Paths[Sort Output]"
+                      endId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Data Conversion.Inputs[Data Conversion Input]"
+                      name="Sort Output"
+                      startId="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Sort.Outputs[Sort Output]" />
+                  </paths>
+                </pipeline>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\Load to Dim\Sequence Container\Load to Dim_Coordinate"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{0E20984B-5D2D-4D7C-BD1F-6118197EB157}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Load to Dim_Coordinate"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+              DTS:ThreadHint="0">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{0F2C59B4-C74C-4BCD-9760-30AE2E8B3218}"
+                  SQLTask:SqlStatementSource="INSERT INTO Dim_Coordinate (Longitude, Latitude)&#xA;SELECT DISTINCT &#xA;    longitude,&#xA;    latitude&#xA;FROM Staging_Collision&#xA;WHERE longitude IS NOT NULL &#xA;    AND latitude IS NOT NULL&#xA;    AND NOT EXISTS (&#xA;        SELECT 1 FROM Dim_Coordinate dc&#xA;        WHERE dc.Longitude = Staging_Collision.longitude&#xA;            AND dc.Latitude = Staging_Collision.latitude&#xA;    );" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Load to Dim.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{F141BA8F-3F00-4582-959B-0ADFB5AA4628}"
+          DTS:From="Package\Load to Dim\Sequence Container"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\Load to Dim\Load to Dim_Location" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load to Fact"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{8B4AF1D3-0F1D-4D4A-984B-72A2982EB6CC}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load to Fact">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Load to Fact\Load to Fact_Accident"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{BD0A12DC-B151-4944-8B71-3AABF4F2B2EE}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Load to Fact_Accident"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{0F2C59B4-C74C-4BCD-9760-30AE2E8B3218}"
+              SQLTask:SqlStatementSource="-- Load to Fact accident&#xA;INSERT INTO Fact_Accident (&#xA;    AccidentIndex,&#xA;    DateID,&#xA;    TimeID,&#xA;    LocationID,&#xA;    WeatherConditionID,&#xA;    RoadConditionID,&#xA;    NumberOfVehicles,&#xA;    TotalCasualties,&#xA;    FatalCasualties,&#xA;    SeriousCasualties,&#xA;    SlightCasualties,&#xA;    CasualtySeverityScore,&#xA;    AvgCasualtiesPerVehicle&#xA;)&#xA;SELECT &#xA;    deduped_sc.accident_index,&#xA;    dd.DateID,&#xA;    dt.TimeID,&#xA;    loc.LocationID,&#xA;    deduped_sc.weather_conditions,&#xA;    drc.RoadConditionID,&#xA;    deduped_sc.number_of_vehicles,&#xA;    0 as TotalCasualties,        -- Will be updated later&#xA;    0 as FatalCasualties,        -- Will be updated later&#xA;    0 as SeriousCasualties,      -- Will be updated later&#xA;    0 as SlightCasualties,       -- Will be updated later&#xA;    0 as CasualtySeverityScore,  -- Will be updated later&#xA;    0 as AvgCasualtiesPerVehicle -- Will be updated later&#xA;FROM (&#xA;    -- Deduplicate staging collision data&#xA;    SELECT &#xA;        accident_index,&#xA;        [date],&#xA;        [time],&#xA;        number_of_vehicles,&#xA;        weather_conditions,&#xA;        road_type,&#xA;        road_surface_conditions,&#xA;        junction_detail,&#xA;        local_authority_ons_district,&#xA;        longitude,&#xA;        latitude,&#xA;        ROW_NUMBER() OVER (&#xA;            PARTITION BY accident_index &#xA;            ORDER BY &#xA;                CASE WHEN [date] IS NOT NULL THEN 0 ELSE 1 END,  -- Prefer non-null dates&#xA;                CASE WHEN [time] IS NOT NULL THEN 0 ELSE 1 END,  -- Prefer non-null times&#xA;                CASE WHEN number_of_vehicles IS NOT NULL THEN 0 ELSE 1 END, -- Prefer non-null vehicle counts&#xA;                accident_index&#xA;        ) as rn&#xA;    FROM Staging_Collision&#xA;    WHERE accident_index IS NOT NULL&#xA;) deduped_sc&#xA;    INNER JOIN Dim_Date dd ON dd.[Date] = deduped_sc.[date]&#xA;    INNER JOIN Dim_Time dt ON dt.[Time] = deduped_sc.[time]&#xA;    INNER JOIN Dim_Coordinate dc ON (&#xA;        dc.Longitude = deduped_sc.longitude&#xA;        AND dc.Latitude = deduped_sc.latitude&#xA;    )&#xA;    INNER JOIN Dim_Location loc ON (&#xA;        loc.ONS_DistrictID = deduped_sc.local_authority_ons_district&#xA;        AND loc.CoordinateKey = dc.CoordinateKey&#xA;    )&#xA;    INNER JOIN Dim_RoadConditions drc ON (&#xA;        drc.RoadTypeID = deduped_sc.road_type&#xA;        AND drc.RoadSurfaceConditionID = deduped_sc.road_surface_conditions&#xA;        AND drc.JunctionDetailID = deduped_sc.junction_detail&#xA;    )&#xA;WHERE deduped_sc.rn = 1  -- Only take first occurrence of each accident&#xA;    AND deduped_sc.accident_index NOT IN (SELECT AccidentIndex FROM Fact_Accident);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Load to Fact\Load to Fact_Casualty"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{5002b21e-dc3d-490d-b3ab-08f7bea712d4}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Load to Fact_Casualty"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{0F2C59B4-C74C-4BCD-9760-30AE2E8B3218}"
+              SQLTask:SqlStatementSource="&#xA;INSERT INTO Fact_Casualty (&#xA;    AccidentIndex,&#xA;    CasualtyReference,&#xA;    VehicleTypeID,&#xA;    CasualtyClassID,&#xA;    GenderID,&#xA;    AgeBandID,&#xA;    CasualtySeverityID,&#xA;    AgeOfCasualty,&#xA;    SeverityWeight,&#xA;    AgeRiskScore&#xA;)&#xA;SELECT &#xA;    deduped_cas.accident_index,&#xA;    deduped_cas.casualty_reference,&#xA;    COALESCE(valid_veh.vehicle_type, &#xA;             (SELECT MIN(VehicleTypeID) FROM Dim_Vehicle WHERE VehicleTypeID &gt;= 90), -- Use default unknown vehicle&#xA;             99) as VehicleTypeID,&#xA;    deduped_cas.casualty_class,&#xA;    CASE &#xA;        WHEN deduped_cas.sex_of_casualty IN (1, 2) THEN deduped_cas.sex_of_casualty&#xA;        ELSE -1  -- Unknown gender&#xA;    END as GenderID,&#xA;    CASE &#xA;        WHEN deduped_cas.age_band_of_casualty BETWEEN 1 AND 11 THEN deduped_cas.age_band_of_casualty&#xA;        ELSE -1  -- Unknown age band&#xA;    END as AgeBandID,&#xA;    deduped_cas.casualty_severity,&#xA;    ISNULL(deduped_cas.age_of_casualty, 0) as AgeOfCasualty,&#xA;    -- Severity weight (Fatal=3, Serious=2, Slight=1)&#xA;    CASE deduped_cas.casualty_severity&#xA;        WHEN 1 THEN 3  -- Fatal&#xA;        WHEN 2 THEN 2  -- Serious&#xA;        WHEN 3 THEN 1  -- Slight&#xA;        ELSE 1&#xA;    END as SeverityWeight,&#xA;    0 as AgeRiskScore&#xA;FROM (&#xA;    -- Properly deduplicate casualties first&#xA;    SELECT &#xA;        accident_index,&#xA;        casualty_reference,&#xA;        casualty_class,&#xA;        sex_of_casualty,&#xA;        age_band_of_casualty,&#xA;        casualty_severity,&#xA;        age_of_casualty,&#xA;        ROW_NUMBER() OVER (&#xA;            PARTITION BY accident_index, casualty_reference &#xA;            ORDER BY &#xA;                CASE WHEN casualty_severity IS NOT NULL THEN 0 ELSE 1 END,  -- Prefer non-null severity&#xA;                CASE WHEN age_of_casualty IS NOT NULL THEN 0 ELSE 1 END,    -- Prefer non-null age&#xA;                CASE WHEN sex_of_casualty IS NOT NULL THEN 0 ELSE 1 END,    -- Prefer non-null gender&#xA;                accident_index, &#xA;                casualty_reference&#xA;        ) as rn&#xA;    FROM Staging_Casualty&#xA;    WHERE accident_index IS NOT NULL AND casualty_reference IS NOT NULL&#xA;) deduped_cas&#xA;    INNER JOIN Fact_Accident fa ON fa.AccidentIndex = deduped_cas.accident_index  -- Only process casualties for loaded accidents&#xA;    LEFT JOIN (&#xA;        -- Get vehicles with valid VehicleTypeID that exist in Dim_Vehicle&#xA;        SELECT DISTINCT &#xA;            sv.accident_index,&#xA;            sv.vehicle_reference,&#xA;            sv.vehicle_type&#xA;        FROM Staging_Vehicle sv&#xA;        INNER JOIN Dim_Vehicle dv ON dv.VehicleTypeID = sv.vehicle_type  -- Only valid vehicle types&#xA;        WHERE sv.accident_index IS NOT NULL AND sv.vehicle_reference IS NOT NULL&#xA;    ) valid_veh ON (&#xA;        valid_veh.accident_index = deduped_cas.accident_index&#xA;        AND valid_veh.vehicle_reference = deduped_cas.casualty_reference&#xA;    )&#xA;WHERE deduped_cas.rn = 1  -- Only take first occurrence of each casualty&#xA;    AND NOT EXISTS (&#xA;        SELECT 1 FROM Fact_Casualty fc&#xA;        WHERE fc.AccidentIndex = deduped_cas.accident_index&#xA;            AND fc.CasualtyReference = deduped_cas.casualty_reference&#xA;    )&#xA;    -- Only insert if we have a valid VehicleTypeID&#xA;    AND (valid_veh.vehicle_type IS NOT NULL &#xA;         OR EXISTS (SELECT 1 FROM Dim_Vehicle WHERE VehicleTypeID &gt;= 90));" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Load to Fact\Update AgeRiskScore in Fact Casualty"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{ba0ac64a-c9a5-45b3-ad47-6c7f8b3e659a}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Update AgeRiskScore in Fact Casualty"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{0F2C59B4-C74C-4BCD-9760-30AE2E8B3218}"
+              SQLTask:SqlStatementSource="-- Update Age Risk Score trong fact casualty &#xA;WITH SeverityStats AS (&#xA;    SELECT &#xA;        AgeBandID,&#xA;        COUNT(*) AS Total_Cases,&#xA;        SUM(CASE WHEN CasualtySeverityID = 1 THEN 1 ELSE 0 END) AS Fatal_Count,&#xA;        SUM(CASE WHEN CasualtySeverityID = 2 THEN 1 ELSE 0 END) AS Serious_Count,&#xA;        SUM(CASE WHEN CasualtySeverityID = 3 THEN 1 ELSE 0 END) AS Slight_Count&#xA;    FROM Fact_Casualty&#xA;    GROUP BY AgeBandID&#xA;)&#xA;, Rates AS (&#xA;    SELECT&#xA;        AgeBandID,&#xA;        Total_Cases,&#xA;        Fatal_Count,&#xA;        Serious_Count,&#xA;        Slight_Count,&#xA;        -- tỷ lệ %&#xA;        CAST(Fatal_Count * 100.0 / NULLIF(Total_Cases,0) AS DECIMAL(10,3))   AS Fatal_Rate,&#xA;        CAST(Serious_Count * 100.0 / NULLIF(Total_Cases,0) AS DECIMAL(10,3)) AS Serious_Rate,&#xA;        CAST((Fatal_Count + Serious_Count) * 100.0 / NULLIF(Total_Cases,0) AS DECIMAL(10,3)) AS Severe_Rate,&#xA;        -- weighted raw score&#xA;        CAST((Fatal_Count * 3.0 + Serious_Count * 2.0 + Slight_Count * 1.0) / NULLIF(Total_Cases,0) AS DECIMAL(10,4)) AS Weighted_Score,&#xA;        -- fatal-focused raw weight&#xA;        CAST(Fatal_Count * 100.0 / NULLIF(Total_Cases,0) * 2 + Serious_Count * 100.0 / NULLIF(Total_Cases,0) AS DECIMAL(10,3)) AS Fatal_Weight&#xA;    FROM SeverityStats&#xA;)&#xA;, MaxValues AS (&#xA;    SELECT&#xA;        MAX(Severe_Rate)        AS Max_Severe_Rate,&#xA;        MAX(Weighted_Score)     AS Max_Weighted_Score,&#xA;        MAX(Fatal_Weight)       AS Max_Fatal_Weight&#xA;    FROM Rates&#xA;)&#xA;, FinalScores AS (&#xA;    SELECT&#xA;        r.AgeBandID,&#xA;        -- 3 loại Danger Score, làm tròn 1 chữ số thập phân&#xA;        ROUND(r.Severe_Rate   / m.Max_Severe_Rate   * 100, 1) AS Danger_Score_Basic,&#xA;        ROUND(r.Weighted_Score/ m.Max_Weighted_Score* 100, 1) AS Danger_Score_Weighted,&#xA;        ROUND(r.Fatal_Weight  / m.Max_Fatal_Weight  * 100, 1) AS Danger_Score_Fatal_Focus&#xA;    FROM Rates r&#xA;    CROSS JOIN MaxValues m&#xA;)&#xA;-- 5. Cập nhật lại AgeRiskScore trong Fact_Casualty&#xA;UPDATE fc&#xA;SET fc.AgeRiskScore = fs.Danger_Score_Basic&#xA;FROM Fact_Casualty fc&#xA;INNER JOIN FinalScores fs&#xA;    ON fc.AgeBandID = fs.AgeBandID;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Load to Fact\Update measure in Fact_Accident"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{378c67d9-0d59-4010-9453-a5ce2c5ee311}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Update measure in Fact_Accident"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{0F2C59B4-C74C-4BCD-9760-30AE2E8B3218}"
+              SQLTask:SqlStatementSource="&#xA;&#xA;UPDATE fa&#xA;SET &#xA;    TotalCasualties = ISNULL(casualty_stats.total_casualties, 0),&#xA;    FatalCasualties = ISNULL(casualty_stats.fatal_count, 0),&#xA;    SeriousCasualties = ISNULL(casualty_stats.serious_count, 0),&#xA;    SlightCasualties = ISNULL(casualty_stats.slight_count, 0),&#xA;    CasualtySeverityScore = (ISNULL(casualty_stats.fatal_count, 0) * 3 + ISNULL(casualty_stats.serious_count, 0) * 2 + ISNULL(casualty_stats.slight_count, 0) * 1),&#xA;    AvgCasualtiesPerVehicle = CASE &#xA;        WHEN fa.NumberOfVehicles &gt; 0 THEN CAST(ISNULL(casualty_stats.total_casualties, 0) AS DECIMAL(5,2)) / fa.NumberOfVehicles&#xA;        ELSE 0&#xA;    END&#xA;FROM Fact_Accident fa&#xA;    LEFT JOIN (&#xA;        -- Count casualties from the properly deduplicated Fact_Casualty table&#xA;        SELECT &#xA;            AccidentIndex,&#xA;            COUNT(*) as total_casualties,&#xA;            SUM(CASE WHEN CasualtySeverityID = 1 THEN 1 ELSE 0 END) as fatal_count,&#xA;            SUM(CASE WHEN CasualtySeverityID = 2 THEN 1 ELSE 0 END) as serious_count,&#xA;            SUM(CASE WHEN CasualtySeverityID = 3 THEN 1 ELSE 0 END) as slight_count&#xA;        FROM Fact_Casualty&#xA;        GROUP BY AccidentIndex&#xA;    ) casualty_stats ON casualty_stats.AccidentIndex = fa.AccidentIndex;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Load to Fact.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{66F9CE13-E4E0-4819-A30F-9D84C0D08CBD}"
+          DTS:From="Package\Load to Fact\Load to Fact_Accident"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\Load to Fact\Load to Fact_Casualty" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Load to Fact.PrecedenceConstraints[Constraint 1]"
+          DTS:CreationName=""
+          DTS:DTSID="{087AE026-E91E-4EC6-87E8-7227C2D4C0DB}"
+          DTS:From="Package\Load to Fact\Load to Fact_Casualty"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 1"
+          DTS:To="Package\Load to Fact\Update measure in Fact_Accident" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Load to Fact.PrecedenceConstraints[Constraint 2]"
+          DTS:CreationName=""
+          DTS:DTSID="{79AACDD1-C1BC-4D16-82F6-536E4ED9C7AF}"
+          DTS:From="Package\Load to Fact\Update measure in Fact_Accident"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 2"
+          DTS:To="Package\Load to Fact\Update AgeRiskScore in Fact Casualty" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{FE39F38D-2C22-4F54-9A33-03519E27CB98}"
+      DTS:From="Package\Delete Dim data"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Load to Dim" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{17A1F88A-CFFB-47F9-83C2-DCC5259BB96E}"
+      DTS:From="Package\Load to Dim"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Load to Fact" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="149.433962264151,41.6603773584906"
+          Id="Package\Delete Dim data"
+          TopLeft="103.194443954499,320.833329185512" />
+        <NodeLayout
+          Size="154.867924528302,41.6603773584906"
+          Id="Package\Load to Dim\Load to Dim Date"
+          TopLeft="89.0121214891794,269.348646641628" />
+        <NodeLayout
+          Size="202.867924528302,41.6603773584906"
+          Id="Package\Load to Dim\Load to Dim Road Condition"
+          TopLeft="46.6787901112093,415.159023399055" />
+        <NodeLayout
+          Size="162.11320754717,41.6603773584906"
+          Id="Package\Load to Dim\Load to Dim Time"
+          TopLeft="60.0121229147242,342.231978959513" />
+        <NodeLayout
+          Size="174.792452830189,41.6603773584906"
+          Id="Package\Load to Dim\Load to Dim_Location"
+          TopLeft="121.701934160274,192.593092199973" />
+        <NodeLayout
+          Size="157.584905660378,41.6603773584906"
+          Id="Package\Load to Dim\Sequence Container\Load To Dim  Ons"
+          TopLeft="4.90113028019402,4.53703704373339" />
+        <NodeLayout
+          Size="192,41.6603773584906"
+          Id="Package\Load to Dim\Sequence Container\Load to Dim_Coordinate"
+          TopLeft="183.244037607035,9.82286500123755" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="379.471698113208,106.867924528302"
+          Size="379.471698113208,149.433962264151"
+          Id="Package\Load to Dim\Sequence Container"
+          TopLeft="15.916666097525,15.2499999321998" />
+        <EdgeLayout
+          Id="Package\Load to Dim.PrecedenceConstraints[Constraint]"
+          TopLeft="207.375337864748,164.683962196351">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,27.9091300036224"
+              Start="0,0"
+              End="0,20.4091300036224">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.4091300036224" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="422.943396226416,538.867924528302"
+          Size="422.943396226416,581.433962264151"
+          Id="Package\Load to Dim"
+          TopLeft="350.166663270029,76.2380936986402" />
+        <NodeLayout
+          Size="176.603773584906,41.6603773584906"
+          Id="Package\Load to Fact\Load to Fact_Accident"
+          TopLeft="69.7719970644384,13.7562862763693" />
+        <NodeLayout
+          Size="260.830188679246,41.6603773584906"
+          Id="Package\Load to Fact\Load to Fact_Casualty"
+          TopLeft="26.7303330673557,137.376654857266" />
+        <NodeLayout
+          Size="261.735849056604,46.1886792452831"
+          Id="Package\Load to Fact\Update AgeRiskScore in Fact Casualty"
+          TopLeft="23.1946186569335,399.547612061126" />
+        <NodeLayout
+          Size="264.45283018868,41.6603773584906"
+          Id="Package\Load to Fact\Update measure in Fact_Accident"
+          TopLeft="24.474380690454,269.101520617094" />
+        <EdgeLayout
+          Id="Package\Load to Fact.PrecedenceConstraints[Constraint]"
+          TopLeft="157.609655631935,55.4166636348599">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,81.9599912224061"
+              Start="0,0"
+              End="0,74.4599912224061">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,74.4599912224061" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load to Fact.PrecedenceConstraints[Constraint 1]"
+          TopLeft="156.923111595886,179.037032215757">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,90.0644884013375"
+              Start="0,0"
+              End="0,82.5644884013375">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,82.5644884013375" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load to Fact.PrecedenceConstraints[Constraint 2]"
+          TopLeft="155.381669485014,310.761897975585">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,88.7857140855418"
+              Start="0,0"
+              End="0,81.2857140855418">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,81.2857140855418" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="322.415094339623,532.528301886793"
+          Size="322.415094339623,575.094339622642"
+          Id="Package\Load to Fact"
+          TopLeft="849.657394203829,75.1269826270445" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="252.62840621865,341.663517864757">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="97.5382570513791,25.2915569659583"
+              Start="0,0"
+              End="90.0382570513791,25.2915569659583">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="44.7691285256895,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="44.7691285256895,0"
+                    Point2="48.7691285256895,0"
+                    Point3="48.7691285256895,4" />
+                  <mssgle:LineSegment
+                    End="48.7691285256895,21.2915569659583" />
+                  <mssgle:CubicBezierSegment
+                    Point1="48.7691285256895,21.2915569659583"
+                    Point2="48.7691285256895,25.2915569659583"
+                    Point3="52.7691285256895,25.2915569659583" />
+                  <mssgle:LineSegment
+                    End="90.0382570513791,25.2915569659583" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="773.110059496444,364.81461363454">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="76.5473347073848,0"
+              Start="0,0"
+              End="69.0473347073848,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="69.0473347073848,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load to Dim\Sequence Container\Load To Dim  Ons">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="147.622641509434,41.6603773584906"
+          Id="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE"
+          TopLeft="518.999992266297,120.99999819696" />
+        <NodeLayout
+          Size="119.547169811321,41.6603773584906"
+          Id="Package\Load to Dim\Sequence Container\Load To Dim  Ons\DIM ONS"
+          TopLeft="529.999992102385,414.999993816018" />
+        <NodeLayout
+          Size="96,41.6603773584906"
+          Id="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Sort"
+          TopLeft="534.999992027879,212.999996826053" />
+        <NodeLayout
+          Size="152.150943396227,41.6603773584906"
+          Id="Package\Load to Dim\Sequence Container\Load To Dim  Ons\Data Conversion"
+          TopLeft="515.999992311001,298.999995544553" />
+        <EdgeLayout
+          Id="Package\Load to Dim\Sequence Container\Load To Dim  Ons.Paths[Sort Output]"
+          TopLeft="582.999992027879,254.660374184544">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="9.07547198123518,44.3396213600093"
+              Start="0,0"
+              End="9.07547198123518,36.8396213600093">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.1698106800047" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,18.1698106800047"
+                    Point2="0,22.1698106800047"
+                    Point3="4,22.1698106800047" />
+                  <mssgle:LineSegment
+                    End="5.07547198123518,22.1698106800047" />
+                  <mssgle:CubicBezierSegment
+                    Point1="5.07547198123518,22.1698106800047"
+                    Point2="9.07547198123518,22.1698106800047"
+                    Point3="9.07547198123518,26.1698106800047" />
+                  <mssgle:LineSegment
+                    End="9.07547198123518,36.8396213600093" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load to Dim\Sequence Container\Load To Dim  Ons.Paths[Excel Source Output]"
+          TopLeft="592.811313021014,162.66037555545">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-9.8113209931355,50.3396212706026"
+              Start="0,0"
+              End="-9.8113209931355,42.8396212706026">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.1698106353013" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,21.1698106353013"
+                    Point2="0,25.1698106353013"
+                    Point3="-4,25.1698106353013" />
+                  <mssgle:LineSegment
+                    End="-5.8113209931355,25.1698106353013" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-5.8113209931355,25.1698106353013"
+                    Point2="-9.8113209931355,25.1698106353013"
+                    Point3="-9.8113209931355,29.1698106353013" />
+                  <mssgle:LineSegment
+                    End="-9.8113209931355,42.8396212706026" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load to Dim\Sequence Container\Load To Dim  Ons.Paths[Data Conversion Output]"
+          TopLeft="591.150935602919,340.660372903043">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,74.3396209129744"
+              Start="0,0"
+              End="0,66.8396209129744">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,66.8396209129744" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load to Dim\Sequence Container\Load To Dim  Ons\UK_ONSCODE">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load to Dim\Sequence Container\Load To Dim  Ons\DIM ONS">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

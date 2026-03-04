@@ -1,0 +1,472 @@
+﻿<DataSourceView xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="c8de38a2-0dd2-409f-812a-67e3d78f3793" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Uk Accident Dwh</ID>
+  <Name>Uk Accident Dwh</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:CurrentLayout</Name>
+      <Value>_ALL_TABLES_</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:SchemaRestriction</Name>
+      <Value></Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:RetrieveRelationships</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:Layouts</Name>
+      <Value>
+        <Layouts xmlns="">
+          <Diagram>
+            <Name>_ALL_TABLES_</Name>
+            <DiagramLayout />
+            <ShowRelationshipNames>False</ShowRelationshipNames>
+            <UseDiagramDefaultLayout>True</UseDiagramDefaultLayout>
+            <DiagramViewPortLeft>0</DiagramViewPortLeft>
+            <DiagramViewPortTop>0</DiagramViewPortTop>
+            <DiagramBoundingLeft>0</DiagramBoundingLeft>
+            <DiagramBoundingTop>0</DiagramBoundingTop>
+            <DiagramZoom>100</DiagramZoom>
+          </Diagram>
+        </Layouts>
+      </Value>
+    </Annotation>
+  </Annotations>
+  <DataSourceID>Uk Accident Dwh</DataSourceID>
+  <Schema>
+    <xs:schema id="Uk_x0020_Accident_x0020_Dwh" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+      <xs:element name="Uk_x0020_Accident_x0020_Dwh" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:design-time-name="c2b61fa7-871d-4962-99e0-93ca9cf79630">
+        <xs:complexType>
+          <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="dbo_Dim_AgeBand" msprop:design-time-name="cc63cde7-293f-413f-ad59-99fecb24a197" msprop:FriendlyName="Dim_AgeBand" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Dim_AgeBand">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="AgeBandID" msprop:FriendlyName="AgeBandID" msprop:DbColumnName="AgeBandID" msprop:design-time-name="24f1a888-69e7-455c-aa12-7b45807cd389" type="xs:int" />
+                  <xs:element name="AgeBandDescription" msprop:FriendlyName="AgeBandDescription" msprop:DbColumnName="AgeBandDescription" msprop:design-time-name="2dcb9df2-948e-4be0-8710-9e3dbd1a9582">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_CasualtyClass" msprop:design-time-name="0ace82ce-3035-4a2f-9ddb-1bcc087441ec" msprop:FriendlyName="Dim_CasualtyClass" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Dim_CasualtyClass">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="CasualtyClassID" msprop:FriendlyName="CasualtyClassID" msprop:DbColumnName="CasualtyClassID" msprop:design-time-name="f901bb56-0bbc-41f6-ade8-66366a2b5499" type="xs:int" />
+                  <xs:element name="CasualtyClassDescription" msprop:FriendlyName="CasualtyClassDescription" msprop:DbColumnName="CasualtyClassDescription" msprop:design-time-name="f4ad61a5-d74e-457a-ba4e-5b27d247e672">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_CasualtySeverity" msprop:design-time-name="bd6595e7-4bee-4894-bfc2-8f7c8bcb257f" msprop:FriendlyName="Dim_CasualtySeverity" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Dim_CasualtySeverity">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="CasualtySeverityID" msprop:FriendlyName="CasualtySeverityID" msprop:DbColumnName="CasualtySeverityID" msprop:design-time-name="16889fb7-8b9a-429e-9318-6f1f2b4bc48d" type="xs:int" />
+                  <xs:element name="CasualtySeverityDescription" msprop:FriendlyName="CasualtySeverityDescription" msprop:DbColumnName="CasualtySeverityDescription" msprop:design-time-name="18b58eac-697a-48f4-9b00-af6755b7c449">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_Coordinate" msprop:design-time-name="a92b5827-3056-4ae2-9b7e-aba4a3d5a507" msprop:FriendlyName="Dim_Coordinate" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Dim_Coordinate">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="CoordinateKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="CoordinateKey" msprop:DbColumnName="CoordinateKey" msprop:design-time-name="a5be3a7c-e678-4462-80f9-e9a15e3bae56" type="xs:int" />
+                  <xs:element name="Longitude" msprop:FriendlyName="Longitude" msprop:DbColumnName="Longitude" msprop:design-time-name="37b743c3-ca6c-4c1a-99c5-48ee02f136e0" type="xs:double" />
+                  <xs:element name="Latitude" msprop:FriendlyName="Latitude" msprop:DbColumnName="Latitude" msprop:design-time-name="e840ecf5-b0b8-4f67-a755-b5f0b1fa728c" type="xs:double" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_Date" msprop:design-time-name="172a4d0d-9b77-4a52-8726-20c4d7af115c" msprop:FriendlyName="Dim_Date" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Dim_Date">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="DateID" msprop:FriendlyName="DateID" msprop:DbColumnName="DateID" msprop:design-time-name="25c6a483-914a-4b40-81ca-4ee5ee06b924" type="xs:int" />
+                  <xs:element name="Date" msprop:FriendlyName="Date" msprop:DbColumnName="Date" msprop:design-time-name="e3655cb2-0b69-4349-9136-cd9c7f9ce781">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Day" msprop:FriendlyName="Day" msprop:DbColumnName="Day" msprop:design-time-name="ee231a35-8a40-4dae-8549-97b830a10125" type="xs:int" />
+                  <xs:element name="DayOfWeek" msprop:FriendlyName="DayOfWeek" msprop:DbColumnName="DayOfWeek" msprop:design-time-name="c4e8af5b-d6f8-4a25-b2c0-ce4a8a9ead44" type="xs:int" />
+                  <xs:element name="DayName" msprop:FriendlyName="DayName" msprop:DbColumnName="DayName" msprop:design-time-name="ed1bbc69-2043-4cdc-9d78-9e5121bfe5c7">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="WeekOfYear" msprop:FriendlyName="WeekOfYear" msprop:DbColumnName="WeekOfYear" msprop:design-time-name="d657828a-1627-41d4-a328-858b2f195dc2" type="xs:int" />
+                  <xs:element name="Month" msprop:FriendlyName="Month" msprop:DbColumnName="Month" msprop:design-time-name="1b7013b2-7f46-458c-ab64-09830d8a9568" type="xs:int" />
+                  <xs:element name="MonthName" msprop:FriendlyName="MonthName" msprop:DbColumnName="MonthName" msprop:design-time-name="c4d2d988-d2f9-4fd8-8e53-e78b0d78c51c">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Quarter" msprop:FriendlyName="Quarter" msprop:DbColumnName="Quarter" msprop:design-time-name="80f75c39-fe30-4144-bb88-b234e35ddbc7" type="xs:int" />
+                  <xs:element name="Year" msprop:FriendlyName="Year" msprop:DbColumnName="Year" msprop:design-time-name="4da1ceb6-5d8c-4e38-a200-629897b373ae" type="xs:short" />
+                  <xs:element name="IsWeekend" msprop:FriendlyName="IsWeekend" msprop:DbColumnName="IsWeekend" msprop:design-time-name="80ab0d93-b50e-4793-8edb-995888c96469" type="xs:boolean" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_Gender" msprop:design-time-name="d83b433e-8c9e-453c-9917-edca0f36681b" msprop:FriendlyName="Dim_Gender" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Dim_Gender">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="GenderID" msprop:FriendlyName="GenderID" msprop:DbColumnName="GenderID" msprop:design-time-name="8dbc60ac-330f-42c3-abb2-e6f138cb5039" type="xs:int" />
+                  <xs:element name="GenderDescription" msprop:FriendlyName="GenderDescription" msprop:DbColumnName="GenderDescription" msprop:design-time-name="f420d9ea-d5b9-48f8-9953-33187276cf33">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_JunctionDetail" msprop:design-time-name="8e79e6cf-4395-4ebc-b00b-c3fb35751b24" msprop:FriendlyName="Dim_JunctionDetail" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Dim_JunctionDetail">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="JunctionDetailID" msprop:FriendlyName="JunctionDetailID" msprop:DbColumnName="JunctionDetailID" msprop:design-time-name="5713740a-f78c-4554-a49e-d9fd0945ee0d" type="xs:int" />
+                  <xs:element name="JunctionDetailDescription" msprop:FriendlyName="JunctionDetailDescription" msprop:DbColumnName="JunctionDetailDescription" msprop:design-time-name="1dc7f2ea-f212-454b-950e-6c93045792fc">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_Location" msprop:design-time-name="20290d3b-8535-4b8f-b852-9a26b9b56764" msprop:FriendlyName="Dim_Location" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Dim_Location">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="LocationID" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="LocationID" msprop:DbColumnName="LocationID" msprop:design-time-name="18c7daf5-199a-4f06-b51f-9c8e8ff88c5e" type="xs:int" />
+                  <xs:element name="ONS_DistrictID" msprop:FriendlyName="ONS_DistrictID" msprop:DbColumnName="ONS_DistrictID" msprop:design-time-name="8cbd342c-2143-4ed3-af96-eabe75fb65c9">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="CoordinateKey" msprop:FriendlyName="CoordinateKey" msprop:DbColumnName="CoordinateKey" msprop:design-time-name="2dd1fc0e-0bea-412a-88d2-0e47ab22d2fc" type="xs:int" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_ONS_District" msprop:design-time-name="f2b09ab6-4ee8-4651-91b3-768d032dc1fd" msprop:FriendlyName="Dim_ONS_District" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Dim_ONS_District">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="ONS_DistrictID" msprop:FriendlyName="ONS_DistrictID" msprop:DbColumnName="ONS_DistrictID" msprop:design-time-name="e376b3e2-d604-4a32-825b-3f820affe185">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="DistrictName" msprop:FriendlyName="DistrictName" msprop:DbColumnName="DistrictName" msprop:design-time-name="a10c9f0d-d7bf-4bb9-b53a-1506c9fa08a9" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_RoadConditions" msprop:design-time-name="e289e710-11c1-4ab3-aeaf-e6125409ae52" msprop:FriendlyName="Dim_RoadConditions" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Dim_RoadConditions">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="RoadConditionID" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="RoadConditionID" msprop:DbColumnName="RoadConditionID" msprop:design-time-name="a3aa1331-7860-4e40-935b-504bdb11fac9" type="xs:int" />
+                  <xs:element name="RoadTypeID" msprop:FriendlyName="RoadTypeID" msprop:DbColumnName="RoadTypeID" msprop:design-time-name="ab62ab62-9f35-4546-be56-37c516c9c66e" type="xs:int" />
+                  <xs:element name="RoadSurfaceConditionID" msprop:FriendlyName="RoadSurfaceConditionID" msprop:DbColumnName="RoadSurfaceConditionID" msprop:design-time-name="47f32e64-0315-4def-8335-7090ca71c93f" type="xs:int" />
+                  <xs:element name="JunctionDetailID" msprop:FriendlyName="JunctionDetailID" msprop:DbColumnName="JunctionDetailID" msprop:design-time-name="fab21781-504a-4a26-8ac3-f40770f5962d" type="xs:int" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_RoadSurfaceCondition" msprop:design-time-name="5300d5e4-b3cc-4aff-af8e-a009bf52c6ad" msprop:FriendlyName="Dim_RoadSurfaceCondition" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Dim_RoadSurfaceCondition">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="RoadSurfaceConditionID" msprop:FriendlyName="RoadSurfaceConditionID" msprop:DbColumnName="RoadSurfaceConditionID" msprop:design-time-name="db016008-5f36-4ab3-a943-eb6440ad5aa0" type="xs:int" />
+                  <xs:element name="RoadSurfaceConditionDescription" msprop:FriendlyName="RoadSurfaceConditionDescription" msprop:DbColumnName="RoadSurfaceConditionDescription" msprop:design-time-name="49f4ced0-9e28-40e2-adcb-c5c8ba984666">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_RoadType" msprop:design-time-name="f55a3900-1a9f-4cbb-bdf4-ea8e140f2604" msprop:FriendlyName="Dim_RoadType" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Dim_RoadType">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="RoadTypeID" msprop:FriendlyName="RoadTypeID" msprop:DbColumnName="RoadTypeID" msprop:design-time-name="acce4b4e-5200-4da2-b8e2-d6599b9604b2" type="xs:int" />
+                  <xs:element name="RoadTypeDescription" msprop:FriendlyName="RoadTypeDescription" msprop:DbColumnName="RoadTypeDescription" msprop:design-time-name="8edf60be-7fb8-447b-825b-1fc6d87f48d8">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_Time" msprop:design-time-name="4a5335b4-234f-45b3-b3a7-6ad8cac1ff65" msprop:FriendlyName="Dim_Time" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Dim_Time">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="TimeID" msprop:FriendlyName="TimeID" msprop:DbColumnName="TimeID" msprop:design-time-name="0b1ae951-e562-48ee-9af2-4210e3b08fce" type="xs:int" />
+                  <xs:element name="Time" msprop:FriendlyName="Time" msprop:DbColumnName="Time" msprop:design-time-name="c4409ad0-d9aa-48f8-b296-573d5f33098c">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="16" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Hour" msprop:FriendlyName="Hour" msprop:DbColumnName="Hour" msprop:design-time-name="570926b3-8653-4d88-9ef8-838ba0827f5b" type="xs:int" />
+                  <xs:element name="Minute" msprop:FriendlyName="Minute" msprop:DbColumnName="Minute" msprop:design-time-name="d555992b-5d7f-4394-938a-418fff7a1e41" type="xs:int" />
+                  <xs:element name="TimePeriod" msprop:FriendlyName="TimePeriod" msprop:DbColumnName="TimePeriod" msprop:design-time-name="bd5b3335-f962-42db-a2b7-ee39ede9509b">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_Vehicle" msprop:design-time-name="e9993669-c02b-4a7e-b82b-3742cf5e9beb" msprop:FriendlyName="Dim_Vehicle" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Dim_Vehicle">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="VehicleTypeID" msprop:FriendlyName="VehicleTypeID" msprop:DbColumnName="VehicleTypeID" msprop:design-time-name="52496ec7-2c25-4419-b2ec-32d382388ef5" type="xs:int" />
+                  <xs:element name="VehicleTypeDescription" msprop:FriendlyName="VehicleTypeDescription" msprop:DbColumnName="VehicleTypeDescription" msprop:design-time-name="5a71f7e9-7e46-456b-a2da-53feac82fa14">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_WeatherConditions" msprop:design-time-name="3da45cfe-91e7-467e-9589-f90382e08ccc" msprop:FriendlyName="Dim_WeatherConditions" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Dim_WeatherConditions">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="WeatherConditionID" msprop:FriendlyName="WeatherConditionID" msprop:DbColumnName="WeatherConditionID" msprop:design-time-name="a2e647c2-70bc-461a-82f2-9671b4fa5806" type="xs:int" />
+                  <xs:element name="WeatherConditionDescription" msprop:FriendlyName="WeatherConditionDescription" msprop:DbColumnName="WeatherConditionDescription" msprop:design-time-name="12371c1f-b258-4c15-8d74-c3e6a4c38e1c">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Fact_Accident" msprop:design-time-name="1157b45f-6ac0-4031-92a0-b774f207ae7f" msprop:FriendlyName="Fact_Accident" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Fact_Accident">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="AccidentIndex" msprop:FriendlyName="AccidentIndex" msprop:DbColumnName="AccidentIndex" msprop:design-time-name="e317ffe0-bac3-44eb-8df6-57c28d962d4b">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="13" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="DateID" msprop:FriendlyName="DateID" msprop:DbColumnName="DateID" msprop:design-time-name="c0ce340f-3b9a-45a0-b6a6-29de223771ce" type="xs:int" />
+                  <xs:element name="TimeID" msprop:FriendlyName="TimeID" msprop:DbColumnName="TimeID" msprop:design-time-name="47de2476-70d1-49b1-918e-66240cfd5520" type="xs:int" />
+                  <xs:element name="LocationID" msprop:FriendlyName="LocationID" msprop:DbColumnName="LocationID" msprop:design-time-name="36e2831a-222b-4744-98b5-ae4466558e14" type="xs:int" />
+                  <xs:element name="WeatherConditionID" msprop:FriendlyName="WeatherConditionID" msprop:DbColumnName="WeatherConditionID" msprop:design-time-name="df455722-c395-4754-b766-b880a3dedba1" type="xs:int" />
+                  <xs:element name="RoadConditionID" msprop:FriendlyName="RoadConditionID" msprop:DbColumnName="RoadConditionID" msprop:design-time-name="63c65bb1-a6f5-406f-916c-e6cd36292c4b" type="xs:int" />
+                  <xs:element name="NumberOfVehicles" msprop:FriendlyName="NumberOfVehicles" msprop:DbColumnName="NumberOfVehicles" msprop:design-time-name="8fad8b20-7c1a-4df2-9311-81a529526972" type="xs:int" />
+                  <xs:element name="TotalCasualties" msprop:FriendlyName="TotalCasualties" msprop:DbColumnName="TotalCasualties" msprop:design-time-name="2c836512-11d0-44a2-9b35-c19bf2f7d0a0" type="xs:short" />
+                  <xs:element name="FatalCasualties" msprop:FriendlyName="FatalCasualties" msprop:DbColumnName="FatalCasualties" msprop:design-time-name="e56f418f-5985-4e87-ad01-3c4e0c46fa81" type="xs:short" />
+                  <xs:element name="SeriousCasualties" msprop:FriendlyName="SeriousCasualties" msprop:DbColumnName="SeriousCasualties" msprop:design-time-name="e40dd18e-36c4-4696-943a-d477dbde3571" type="xs:short" />
+                  <xs:element name="SlightCasualties" msprop:FriendlyName="SlightCasualties" msprop:DbColumnName="SlightCasualties" msprop:design-time-name="c33a29a3-d59a-43c0-81a6-ef648d994ce6" type="xs:short" />
+                  <xs:element name="CasualtySeverityScore" msprop:FriendlyName="CasualtySeverityScore" msprop:DbColumnName="CasualtySeverityScore" msprop:design-time-name="67650edf-c215-4a72-809f-ff63c0b71917" type="xs:int" />
+                  <xs:element name="AvgCasualtiesPerVehicle" msprop:FriendlyName="AvgCasualtiesPerVehicle" msprop:DbColumnName="AvgCasualtiesPerVehicle" msprop:design-time-name="2494b97f-371b-418a-bf74-4a7a6db320ca" type="xs:decimal" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Fact_Casualty" msprop:design-time-name="97445ba3-fd35-4820-89f1-e0b1beb05bd5" msprop:FriendlyName="Fact_Casualty" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Fact_Casualty">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="AccidentIndex" msprop:FriendlyName="AccidentIndex" msprop:DbColumnName="AccidentIndex" msprop:design-time-name="5adf6b8c-ee06-4e4f-a77f-0891fcbcec69">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="13" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="CasualtyReference" msprop:FriendlyName="CasualtyReference" msprop:DbColumnName="CasualtyReference" msprop:design-time-name="3662f7b5-c7f2-4afd-826a-38cfa3cb6ac1" type="xs:int" />
+                  <xs:element name="VehicleTypeID" msprop:FriendlyName="VehicleTypeID" msprop:DbColumnName="VehicleTypeID" msprop:design-time-name="dfadcc83-1260-4887-8b00-79bbb533ac51" type="xs:int" />
+                  <xs:element name="CasualtyClassID" msprop:FriendlyName="CasualtyClassID" msprop:DbColumnName="CasualtyClassID" msprop:design-time-name="b461da51-f2bf-4e9d-8f77-fe33a2eef41e" type="xs:int" />
+                  <xs:element name="GenderID" msprop:FriendlyName="GenderID" msprop:DbColumnName="GenderID" msprop:design-time-name="c32292d5-5253-43f9-8911-e646367a9110" type="xs:int" />
+                  <xs:element name="AgeBandID" msprop:FriendlyName="AgeBandID" msprop:DbColumnName="AgeBandID" msprop:design-time-name="90eb9d9f-12ca-45f2-9349-2589249487a6" type="xs:int" />
+                  <xs:element name="CasualtySeverityID" msprop:FriendlyName="CasualtySeverityID" msprop:DbColumnName="CasualtySeverityID" msprop:design-time-name="bdea5d33-3fc0-4302-89b3-eef4c871adad" type="xs:int" />
+                  <xs:element name="AgeOfCasualty" msprop:FriendlyName="AgeOfCasualty" msprop:DbColumnName="AgeOfCasualty" msprop:design-time-name="481e9769-7e5b-4660-a73c-3abf9d51aad2" type="xs:short" />
+                  <xs:element name="SeverityWeight" msprop:FriendlyName="SeverityWeight" msprop:DbColumnName="SeverityWeight" msprop:design-time-name="3b7e89f1-38d1-4044-b7ab-1b27075e3974" type="xs:int" />
+                  <xs:element name="AgeRiskScore" msprop:FriendlyName="AgeRiskScore" msprop:DbColumnName="AgeRiskScore" msprop:design-time-name="ad21f09c-cf51-4a95-bc73-48c7e9d90a85" type="xs:decimal" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:choice>
+        </xs:complexType>
+        <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_AgeBand" />
+          <xs:field xpath="AgeBandID" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_CasualtyClass_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_CasualtyClass" />
+          <xs:field xpath="CasualtyClassID" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_CasualtySeverity_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_CasualtySeverity" />
+          <xs:field xpath="CasualtySeverityID" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_Coordinate_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_Coordinate" />
+          <xs:field xpath="CoordinateKey" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_Date_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_Date" />
+          <xs:field xpath="DateID" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_Gender_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_Gender" />
+          <xs:field xpath="GenderID" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_JunctionDetail_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_JunctionDetail" />
+          <xs:field xpath="JunctionDetailID" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_Location_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_Location" />
+          <xs:field xpath="LocationID" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_ONS_District_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_ONS_District" />
+          <xs:field xpath="ONS_DistrictID" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_RoadConditions_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_RoadConditions" />
+          <xs:field xpath="RoadConditionID" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_RoadSurfaceCondition_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_RoadSurfaceCondition" />
+          <xs:field xpath="RoadSurfaceConditionID" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_RoadType_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_RoadType" />
+          <xs:field xpath="RoadTypeID" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_Time_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_Time" />
+          <xs:field xpath="TimeID" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_Vehicle_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_Vehicle" />
+          <xs:field xpath="VehicleTypeID" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_WeatherConditions_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_WeatherConditions" />
+          <xs:field xpath="WeatherConditionID" />
+        </xs:unique>
+        <xs:unique name="dbo_Fact_Accident_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Fact_Accident" />
+          <xs:field xpath="AccidentIndex" />
+        </xs:unique>
+        <xs:unique name="dbo_Fact_Casualty_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Fact_Casualty" />
+          <xs:field xpath="AccidentIndex" />
+          <xs:field xpath="CasualtyReference" />
+        </xs:unique>
+        <xs:keyref name="FK_Cas_Vehicle" refer="dbo_Dim_Vehicle_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Casualty" />
+          <xs:field xpath="VehicleTypeID" />
+        </xs:keyref>
+        <xs:keyref name="FK_Cas_Gender" refer="dbo_Dim_Gender_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Casualty" />
+          <xs:field xpath="GenderID" />
+        </xs:keyref>
+        <xs:keyref name="FK_Cas_AgeBand" refer="Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Casualty" />
+          <xs:field xpath="AgeBandID" />
+        </xs:keyref>
+        <xs:keyref name="FK_Cas_Sev" refer="dbo_Dim_CasualtySeverity_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Casualty" />
+          <xs:field xpath="CasualtySeverityID" />
+        </xs:keyref>
+        <xs:keyref name="FK_Cas_Class" refer="dbo_Dim_CasualtyClass_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Casualty" />
+          <xs:field xpath="CasualtyClassID" />
+        </xs:keyref>
+        <xs:keyref name="FK_Cas_Acc" refer="dbo_Fact_Accident_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Casualty" />
+          <xs:field xpath="AccidentIndex" />
+        </xs:keyref>
+        <xs:keyref name="FK__Fact_Acci__Locat__2CF2ADDF" refer="dbo_Dim_Location_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Accident" />
+          <xs:field xpath="LocationID" />
+        </xs:keyref>
+        <xs:keyref name="FK_Acc_Time" refer="dbo_Dim_Time_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Accident" />
+          <xs:field xpath="TimeID" />
+        </xs:keyref>
+        <xs:keyref name="FK_Acc_Date" refer="dbo_Dim_Date_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Accident" />
+          <xs:field xpath="DateID" />
+        </xs:keyref>
+        <xs:keyref name="FK_Acc_Weather" refer="dbo_Dim_WeatherConditions_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Accident" />
+          <xs:field xpath="WeatherConditionID" />
+        </xs:keyref>
+        <xs:keyref name="FK_Acc_RdCond" refer="dbo_Dim_RoadConditions_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Accident" />
+          <xs:field xpath="RoadConditionID" />
+        </xs:keyref>
+        <xs:keyref name="FK_RdCond_Junc" refer="dbo_Dim_JunctionDetail_Constraint1">
+          <xs:selector xpath=".//dbo_Dim_RoadConditions" />
+          <xs:field xpath="JunctionDetailID" />
+        </xs:keyref>
+        <xs:keyref name="FK_RdCond_RdType" refer="dbo_Dim_RoadType_Constraint1">
+          <xs:selector xpath=".//dbo_Dim_RoadConditions" />
+          <xs:field xpath="RoadTypeID" />
+        </xs:keyref>
+        <xs:keyref name="FK_RdCond_Surface" refer="dbo_Dim_RoadSurfaceCondition_Constraint1">
+          <xs:selector xpath=".//dbo_Dim_RoadConditions" />
+          <xs:field xpath="RoadSurfaceConditionID" />
+        </xs:keyref>
+        <xs:keyref name="FK__Dim_Locat__ONS_D__29221CFB" refer="dbo_Dim_ONS_District_Constraint1">
+          <xs:selector xpath=".//dbo_Dim_Location" />
+          <xs:field xpath="ONS_DistrictID" />
+        </xs:keyref>
+        <xs:keyref name="FK__Dim_Locat__Coord__2A164134" refer="dbo_Dim_Coordinate_Constraint1">
+          <xs:selector xpath=".//dbo_Dim_Location" />
+          <xs:field xpath="CoordinateKey" />
+        </xs:keyref>
+      </xs:element>
+    </xs:schema>
+    <Uk_x0020_Accident_x0020_Dwh xmlns="" />
+  </Schema>
+</DataSourceView>

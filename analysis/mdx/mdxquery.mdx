@@ -1,0 +1,52 @@
+﻿// Multidimensional MDX Query showing true multidimensionality
+// Using multiple axes to display different dimensions separately
+SELECT 
+    -- Axis 0 (COLUMNS): Measures
+    [Measures].[FactAccidentCount] ON COLUMNS,
+    
+    -- Axis 1 (ROWS): Date dimension - Quarter and Month hierarchy
+    NON EMPTY (
+        [DimDate].[Quarter].Children * 
+        [DimDate].[Month].Children
+    ) ON ROWS,
+    
+    -- Axis 2 (PAGES): Casualty Severity dimension
+    NON EMPTY [DimCasualtySeverity].[CasualtySeverityDescription].Children ON PAGES
+    
+FROM [UkAccidentDwh]
+
+-- Alternative multidimensional query using WHERE clause for slicing
+/*
+SELECT 
+    -- Cross-join multiple dimensions on columns for better multidimensional view
+    NON EMPTY (
+        [DimDate].[Quarter].Children * 
+        [DimDate].[Month].Children
+    ) ON COLUMNS,
+    
+    -- Casualty severity on rows
+    NON EMPTY [DimCasualtySeverity].[CasualtySeverityDescription].Children ON ROWS
+    
+FROM [UkAccidentDwh]
+WHERE [Measures].[FactAccidentCount]
+*/
+
+-- Advanced multidimensional query with hierarchical drilling
+/*
+WITH 
+    SET [QuarterMonths] AS 
+        NON EMPTY (
+            [DimDate].[Quarter].Children * 
+            [DimDate].[Month].Children
+        )
+    
+    SET [SeverityLevels] AS 
+        NON EMPTY [DimCasualtySeverity].[CasualtySeverityDescription].Children
+
+SELECT 
+    [QuarterMonths] ON COLUMNS,
+    [SeverityLevels] ON ROWS
+    
+FROM [UkAccidentDwh]
+WHERE [Measures].[FactAccidentCount]
+*/
